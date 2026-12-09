@@ -1,0 +1,43 @@
+name: TechDebt Intelligence CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Run RBAC, Security, and Pipeline tests
+        working-directory: backend
+        run: pytest -v --cov=app --cov-report=term-missing
+
+  mobile-typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: npm ci || npm install
+      - name: TypeScript typecheck
+        working-directory: mobile
+        run: npm run typecheck
+
+  docker-build:
+    needs: [backend-tests, mobile-typecheck]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build production backend container
+        run: docker build -f backend/Dockerfile -t techdebt-backend:${{ github.sha }} .

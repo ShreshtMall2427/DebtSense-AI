@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "TechDebt Intelligence",
+    "slug": "techdebt-intelligence",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "backgroundColor": "#101828"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.techdebtintelligence.enterprise"
+    },
+    "android": {
+      "package": "com.techdebtintelligence.enterprise",
+      "adaptiveIcon": {
+        "backgroundColor": "#101828"
+      }
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-asset",
+      "expo-font"
+    ]
+  }
+}
